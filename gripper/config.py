@@ -53,8 +53,10 @@ CLOSE_TRAVEL_MM = 8.0
 # Speed (with acceleration ramp)
 # ---------------------------------------------------------------------------
 # Grippers want moderate, steady speed and firm torque, not max rpm.
-MIN_DELAY = 0.0004       # cruise speed (smaller = faster)
-START_DELAY = 0.0009     # slow, safe start
-ACCEL_STEPS = 100        # pulses spent ramping up / down
+MIN_DELAY = 0.0002       # cruise/top speed (smaller = faster). ~2x faster now.
+                         # Lower further (0.00015, 0.0001...) to chase top speed;
+                         # if the jaws buzz/stall instead of moving, raise it back.
+START_DELAY = 0.0007     # slow, safe start (raise if it stalls at the start)
+ACCEL_STEPS = 120        # pulses spent ramping up / down
 
 STEP_DELAY = MIN_DELAY   # fallback for any non-ramped move
