@@ -46,17 +46,16 @@ OPEN_IS_HIGH = False     # flipped: O now opens and C closes (was reversed)
 
 # How far the jaws travel for a full open / close command (mm).
 # Tune these: OPEN wide enough to clear the object, CLOSE enough to grip it.
-OPEN_TRAVEL_MM = 10.0
-CLOSE_TRAVEL_MM = 10.0
+OPEN_TRAVEL_MM = 9.0
+CLOSE_TRAVEL_MM = 9.0
 
 # ---------------------------------------------------------------------------
 # Speed (with acceleration ramp)
 # ---------------------------------------------------------------------------
 # Grippers want moderate, steady speed and firm torque, not max rpm.
-MIN_DELAY = 0.00008      # cruise/top speed (smaller = faster). ~5x the original.
-                         # VERY aggressive for a small stepper. If the jaws buzz,
-                         # grind, or stop moving, you are past the motor's limit
-                         # -> raise it back (0.0001, 0.00012, 0.00015).
+MIN_DELAY = 0.00015      # cruise/top speed. Backed off from 0.00008 because the
+                         # jaws were JAMMING (too fast = skipped steps + driving
+                         # into the end stop). Lower again only if it runs clean.
 START_DELAY = 0.0008     # slow, safe start (raise if it stalls at the start)
 ACCEL_STEPS = 300        # longer ramp so it can reach the faster cruise without
                          # stalling
