@@ -53,11 +53,12 @@ CLOSE_TRAVEL_MM = 9.0
 # Speed (with acceleration ramp)
 # ---------------------------------------------------------------------------
 # Grippers want moderate, steady speed and firm torque, not max rpm.
-MIN_DELAY = 0.00015      # cruise/top speed. Backed off from 0.00008 because the
-                         # jaws were JAMMING (too fast = skipped steps + driving
-                         # into the end stop). Lower again only if it runs clean.
+MIN_DELAY = 0.00008      # fastest we have tried. NOTE: this jammed before. If it
+                         # jams/buzzes again, the motor is past its limit at the
+                         # current torque -> either raise the driver DIP current
+                         # (S4-S6) for more torque, or set this back to 0.00015.
 START_DELAY = 0.0008     # slow, safe start (raise if it stalls at the start)
-ACCEL_STEPS = 300        # longer ramp so it can reach the faster cruise without
+ACCEL_STEPS = 400        # longer ramp so it can reach the faster cruise without
                          # stalling
 
 STEP_DELAY = MIN_DELAY   # fallback for any non-ramped move
