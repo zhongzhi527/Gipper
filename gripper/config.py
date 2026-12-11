@@ -42,12 +42,12 @@ LEAD_MM = 2.0
 PULSES_PER_MM = PULSES_PER_REV / LEAD_MM
 
 # Which DIR level opens the jaws. If O closes and C opens, flip this.
-OPEN_IS_HIGH = True
+OPEN_IS_HIGH = False     # flipped: O now opens and C closes (was reversed)
 
 # How far the jaws travel for a full open / close command (mm).
 # Tune these: OPEN wide enough to clear the object, CLOSE enough to grip it.
-OPEN_TRAVEL_MM = 12.0
-CLOSE_TRAVEL_MM = 12.0
+OPEN_TRAVEL_MM = 10.0
+CLOSE_TRAVEL_MM = 10.0
 
 # ---------------------------------------------------------------------------
 # Speed (with acceleration ramp)
